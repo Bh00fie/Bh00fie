@@ -1,0 +1,12 @@
+{
+  "login": "Bh00fie",
+  "name": "Abhi",
+  "tagline": "Software Engineer at Lloyds Banking Group, building AI agents for fraud prevention. Based in Leeds.",
+  "year": null,
+  "journey": [
+    { "when": "2019 to 2024", "place": "University of Southampton", "what": "MEng Mechanical and Aerospace Engineering" },
+    { "when": "2022 to 2023", "place": "Cummins", "what": "NPI Manufacturing Engineer" },
+    { "when": "2025", "place": "Accenture", "what": "Software Engineer on a large-scale fintech programme" },
+    { "when": "2025 to now", "place": "Lloyds Banking Group", "what": "Software Engineer, Agentic AI", "now": true }
+  ]
+}
