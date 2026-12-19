@@ -1,20 +1,17 @@
 // Draws the profile cards as self-contained SVG. The fonts are embedded because GitHub
-// shows README images through a proxy that blocks outside requests. Palettes come from
-// the abhinandanthour.com redesign, type is Anton and Inter, and the pixel art follows
-// the hiker in the site's footer.
+// shows README images through a proxy that blocks outside requests. All three use the
+// ember palette from the abhinandanthour.com redesign, type is Anton and Inter, and the
+// pixel art follows the hiker in the site's footer.
 //
-//   journeyCard  "The route so far"   (ember)
-//   stackCard    "What I work with"   (bougainvillea)
-//   likesCard    "Things I like"      (cobalt)
+//   journeyCard  "The route so far"
+//   stackCard    "What I work with"
+//   likesCard    "Things I like"
 import { readFileSync } from 'node:fs';
 
 const W = 880;
 
-export const PALETTES = {
-  ember: { bg: '#faf7f2', ink: '#16181a', accent: '#c2410c', onAccent: '#ffffff' },
-  bougainvillea: { bg: '#efebe3', ink: '#2f3a14', accent: '#bf1063', onAccent: '#ffffff' },
-  cobalt: { bg: '#f3d78f', ink: '#3a1e10', accent: '#1f46d6', onAccent: '#ffffff' },
-};
+// One theme for every card, so they read as a set.
+export const PALETTE = { bg: '#faf7f2', ink: '#16181a', accent: '#c2410c', onAccent: '#ffffff' };
 
 // ---- small helpers ----
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -139,7 +136,7 @@ function hiker(x, y, s, P) {
 // ---- 1. the route so far ----
 // profile.journey: [{ when, place, what, now? }], oldest stop first.
 export function journeyCard(profile) {
-  const P = PALETTES.ember;
+  const P = PALETTE;
   const H = 536;
   const muted = mix(P.ink, P.bg, 0.4);
   const stops = profile.journey;
@@ -202,7 +199,7 @@ ${heading(P, 'All time', 'THE ROUTE SO FAR')}
 // ---- 2. what I work with ----
 // profile.stack: [{ group, items: [...], brief? }]. A brief group is drawn lighter.
 export function stackCard(profile) {
-  const P = PALETTES.bougainvillea;
+  const P = PALETTE;
   const muted = mix(P.ink, P.bg, 0.4);
   const cx0 = 268, cxMax = W - 48;
   const chipH = 34, gap = 8, size = 15;
@@ -335,7 +332,7 @@ export const SCENE_NAMES = Object.keys(SCENES);
 
 // profile.likes: [{ scene, label }], scene one of SCENE_NAMES.
 export function likesCard(profile) {
-  const P = PALETTES.cobalt;
+  const P = PALETTE;
   const likes = profile.likes;
   const n = likes.length;
   const tw = (W - 96 - (n - 1) * 16) / n, th = 228, ty = 168, s = 6;
@@ -349,7 +346,7 @@ export function likesCard(profile) {
     const ox = Math.round(tx + (tw - 41 * s) / 2), oy = ty + Math.round((th - 36 * s) / 2);
     body +=
       `<g class="fade" style="animation-delay:${delay}s">` +
-      `<rect x="${r1(tx)}" y="${ty}" width="${r1(tw)}" height="${th}" rx="20" fill="${mix(P.bg, P.ink, 0.08)}"/>` +
+      `<rect x="${r1(tx)}" y="${ty}" width="${r1(tw)}" height="${th}" rx="20" fill="${mix(P.accent, P.bg, 0.9)}"/>` +
       `<g shape-rendering="crispEdges">${draw(P, ox, oy, s)}</g></g>` +
       text(tx + 4, ty + th + 40, like.label, { size: 22, weight: 800, fill: P.ink, delay: delay + 0.1 });
   });
