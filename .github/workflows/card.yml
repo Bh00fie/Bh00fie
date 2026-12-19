@@ -1,7 +1,7 @@
-# Redraws the career card (cards/journey.svg) whenever profile.json or the
-# generator changes on main, and commits it if it changed. Can also be run by
-# hand from the Actions tab.
-name: Career card
+# Redraws the profile cards in cards/ whenever profile.json or the generator
+# changes on main, and commits them if they changed. Can also be run by hand
+# from the Actions tab.
+name: Profile cards
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: career-card
+  group: profile-cards
   cancel-in-progress: false
 
 jobs:
@@ -33,17 +33,17 @@ jobs:
       - name: Test the generator
         run: node --test 'generator/*.test.mjs'
 
-      - name: Draw the card
+      - name: Draw the cards
         run: node generator/build.mjs
 
-      - name: Commit the card if it changed
+      - name: Commit the cards if they changed
         run: |
           git add cards
           if git diff --cached --quiet; then
-            echo "Card unchanged."
+            echo "Cards unchanged."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Redraw career card'
+          git commit -m 'Redraw profile cards'
           git push

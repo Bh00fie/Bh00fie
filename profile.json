@@ -5,5 +5,18 @@
     { "when": "2022 to 2023", "place": "Cummins", "what": "NPI Manufacturing Engineer" },
     { "when": "2025", "place": "Accenture", "what": "Software Engineer on a large-scale fintech programme" },
     { "when": "2025 to now", "place": "Lloyds Banking Group", "what": "Software Engineer, Agentic AI", "now": true }
+  ],
+  "stack": [
+    { "group": "Languages", "items": ["Python", "Java", "TypeScript", "JavaScript", "SQL"] },
+    { "group": "Agents & integration", "items": ["Agentic workflows", "DBOS", "Kafka", "Third-party integrations"] },
+    { "group": "Cloud & delivery", "items": ["GCP", "Terraform", "Kubernetes", "Harness", "Maven", "YAML"] },
+    { "group": "Data", "items": ["BigQuery", "Valkey", "SSIS", "Power BI"] },
+    { "group": "Quality & monitoring", "items": ["SonarQube", "Dynatrace"] },
+    { "group": "Briefly, at Accenture", "items": ["AWS", "Azure", "Databricks"], "brief": true }
+  ],
+  "likes": [
+    { "scene": "climbing", "label": "Climbing" },
+    { "scene": "finance", "label": "Personal finance" },
+    { "scene": "boardgames", "label": "Board games" }
   ]
 }
